@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6364be97aa9968145a6402cf89b2ebed, type: 3}
+  m_Name: Basic Sequence
+  m_EditorClassIdentifier: Assembly-CSharp::WaveSequence
+  waves:
+  - {fileID: 11400000, guid: 787695337ec1e6a4e8a7c2ff10dd058c, type: 2}
+  loopWaves: 1
