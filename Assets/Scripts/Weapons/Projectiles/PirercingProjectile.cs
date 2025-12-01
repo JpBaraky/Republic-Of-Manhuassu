@@ -10,6 +10,7 @@ public class PierceBehavior : MonoBehaviour, IProjectileBehavior
     {
         pierceCount--;
         if (pierceCount <= 0)
-            Destroy(projectile.gameObject);
+         projectile.ForceReturnToPool();
+           // Destroy(projectile.gameObject);
     }
 }

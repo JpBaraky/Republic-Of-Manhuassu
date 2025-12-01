@@ -11,13 +11,11 @@ public class Projectile : MonoBehaviour
     [Header("Effects")]
     public GameObject hitEffect;
 
-    protected float timer;
-    [HideInInspector]
-    public Vector2 direction;
+    [HideInInspector] public Vector2 direction;
 
+    protected float timer;
     protected GameObject sourcePrefab;
 
-    // Cached behaviors
     private IProjectileBehavior[] behaviors;
 
     protected virtual void Awake()
@@ -43,37 +41,28 @@ public class Projectile : MonoBehaviour
         if (overrideDamage > 0f) damage = overrideDamage;
         if (overrideSpeed > 0f) speed = overrideSpeed;
 
+        behaviors = GetComponents<IProjectileBehavior>();
+
         gameObject.SetActive(true);
     }
 
     protected virtual void Update()
     {
-        Move();
-        TickLifetime();
-
-        for (int i = 0; i < behaviors.Length; i++)
-            behaviors[i].OnUpdate(this);
-    }
-
-    protected virtual void Move()
-    {
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
-    }
 
-    protected virtual void TickLifetime()
-    {
+        foreach (var b in behaviors)
+            b.OnUpdate(this);
+
         timer -= Time.deltaTime;
         if (timer <= 0f)
-            ReturnToPool();
+            ReturnToPoolInternal();
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D col)
     {
-        // call behaviors first
-        for (int i = 0; i < behaviors.Length; i++)
-            behaviors[i].OnHit(this, col);
+        foreach (var b in behaviors)
+            b.OnHit(this, col);
 
-        // normal damage logic
         if (col.TryGetComponent<IDamageable>(out var dmg))
         {
             dmg.TakeDamage(damage);
@@ -82,15 +71,26 @@ public class Projectile : MonoBehaviour
                 Instantiate(hitEffect, transform.position, Quaternion.identity);
 
             if (destroyOnHit)
-                ReturnToPool();
+                ReturnToPoolInternal();
         }
     }
 
-    protected virtual void ReturnToPool()
+    // ────────────────────────────────────────────────
+    // INTERNAL POOL RETURN (protected)
+    // ────────────────────────────────────────────────
+    protected virtual void ReturnToPoolInternal()
     {
         if (sourcePrefab != null)
             ProjectilePool.Instance.Return(this, sourcePrefab);
         else
             gameObject.SetActive(false);
+    }
+
+    // ────────────────────────────────────────────────
+    // PUBLIC SAFE RETURN (modules call this)
+    // ────────────────────────────────────────────────
+    public void ForceReturnToPool()
+    {
+        ReturnToPoolInternal();
     }
 }
