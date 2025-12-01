@@ -11,18 +11,31 @@ public class Projectile : MonoBehaviour
     [Header("Effects")]
     public GameObject hitEffect;
 
-    private float timer;
-    private Vector2 direction;
+    protected float timer;
+    [HideInInspector]
+    public Vector2 direction;
 
-    // For pooling
-    private GameObject sourcePrefab;
+    protected GameObject sourcePrefab;
+
+    // Cached behaviors
+    private IProjectileBehavior[] behaviors;
+
+    protected virtual void Awake()
+    {
+        behaviors = GetComponents<IProjectileBehavior>();
+    }
+
+    protected virtual void OnEnable()
+    {
+        timer = lifetime;
+    }
 
     public void SetSourcePrefab(GameObject prefab)
     {
         sourcePrefab = prefab;
     }
 
-    public void Fire(Vector2 dir, float overrideDamage = -1f, float overrideSpeed = -1f)
+    public virtual void Fire(Vector2 dir, float overrideDamage = -1f, float overrideSpeed = -1f)
     {
         direction = dir.normalized;
         timer = lifetime;
@@ -33,19 +46,34 @@ public class Projectile : MonoBehaviour
         gameObject.SetActive(true);
     }
 
-    void Update()
+    protected virtual void Update()
     {
-        transform.position += (Vector3)(direction * speed * Time.deltaTime);
+        Move();
+        TickLifetime();
 
-        timer -= Time.deltaTime;
-        if (timer <= 0f)
-        {
-            ReturnToPool();
-        }
+        for (int i = 0; i < behaviors.Length; i++)
+            behaviors[i].OnUpdate(this);
     }
 
-    void OnTriggerEnter2D(Collider2D col)
+    protected virtual void Move()
     {
+        transform.position += (Vector3)(direction * speed * Time.deltaTime);
+    }
+
+    protected virtual void TickLifetime()
+    {
+        timer -= Time.deltaTime;
+        if (timer <= 0f)
+            ReturnToPool();
+    }
+
+    protected virtual void OnTriggerEnter2D(Collider2D col)
+    {
+        // call behaviors first
+        for (int i = 0; i < behaviors.Length; i++)
+            behaviors[i].OnHit(this, col);
+
+        // normal damage logic
         if (col.TryGetComponent<IDamageable>(out var dmg))
         {
             dmg.TakeDamage(damage);
@@ -54,13 +82,11 @@ public class Projectile : MonoBehaviour
                 Instantiate(hitEffect, transform.position, Quaternion.identity);
 
             if (destroyOnHit)
-            {
                 ReturnToPool();
-            }
         }
     }
 
-    private void ReturnToPool()
+    protected virtual void ReturnToPool()
     {
         if (sourcePrefab != null)
             ProjectilePool.Instance.Return(this, sourcePrefab);

@@ -337,8 +337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapons
   startingWeapons:
-  - {fileID: 11400000, guid: 46878df40b4514f46907ebc187994fe1, type: 2}
-  - {fileID: 11400000, guid: fcbf49df8049ddf4f9b24e3b1e270e39, type: 2}
+  - {fileID: 11400000, guid: 3acf4bf2517d3ef469d0ba003694410d, type: 2}
 --- !u!1001 &457051723
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -527,7 +526,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -18,6 +18,6 @@ MonoBehaviour:
   projectilePrefab: {fileID: 1461147627551693829, guid: 378351cd3b4a77545a74f6cd2c94744b, type: 3}
   projectilesPerShot: 5
   spreadAngle: 30
-  aimMode: 0
+  aimMode: 2
   range: 5
   customProjectileSpeed: -1

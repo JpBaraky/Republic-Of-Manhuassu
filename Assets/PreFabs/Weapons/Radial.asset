@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponName: Basic Weapon
   cooldown: 5
   damage: 5
-  projectilePrefab: {fileID: 1461147627551693829, guid: 378351cd3b4a77545a74f6cd2c94744b, type: 3}
+  projectilePrefab: {fileID: 1461147627551693829, guid: e7f50c17eeaebf7408612576e47b01d5, type: 3}
   projectilesPerShot: 24
   spreadAngle: 30
   aimMode: 3
