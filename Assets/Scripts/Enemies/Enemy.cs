@@ -20,6 +20,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
     void OnEnable()
     {
+        EnemyTracker.Instance.Register(this);
         currentHealth = stats.maxHealth;
         isAlive = true;
 
@@ -29,6 +30,10 @@ public class Enemy : MonoBehaviour, IDamageable
             var player = GameObject.FindGameObjectWithTag("Player");
             if (player != null) target = player.transform;
         }
+    }
+    void OnDisable()
+    {
+        EnemyTracker.Instance.Unregister(this);
     }
 
     void FixedUpdate()
