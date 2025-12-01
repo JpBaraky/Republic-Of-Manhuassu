@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 542b18599b5852f4b873e82ff9096c1d, type: 3}
+  m_Name: Basic Enemies
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyWave
+  entries:
+  - enemyPrefab: {fileID: 3882344281181431970, guid: cec9e98502516014c939c2dfb24e417d, type: 3}
+    count: 10
+    interval: 0.1
+  delayAfterWave: 5
