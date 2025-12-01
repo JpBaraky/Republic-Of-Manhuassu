@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IDamageable
 {
     [Header("Stats")]
     public EnemyStats stats;
@@ -76,4 +76,9 @@ public class Enemy : MonoBehaviour
             // Call: player.TakeDamage(stats.damageOnContact);
         }
     }
+    public interface IDamageable
+{
+    void TakeDamage(float amount);
 }
+}
+    
